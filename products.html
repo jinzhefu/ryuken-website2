@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - RYUKEN | Electronic Components Distributor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .page-header {
+            padding: 120px 40px 60px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 4vw;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            border-top: 1px solid var(--black);
+        }
+
+        .product-full-item {
+            border: 1px solid var(--black);
+            margin: -1px;
+            padding: 60px 40px;
+            display: flex;
+            gap: 40px;
+            transition: all 0.4s;
+            background: var(--white);
+        }
+
+        .product-full-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .product-full-item:hover {
+            background: var(--black);
+            color: var(--white);
+            z-index: 10;
+        }
+
+        .product-full-images {
+            flex: 0.67;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .product-full-images > div {
+            aspect-ratio: 1/1;
+            background-size: cover;
+            background-position: center;
+            border: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .product-full-item:hover .product-full-images > div {
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .product-full-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .product-number {
+            font-size: 4vw;
+            font-weight: 700;
+            color: var(--green);
+            margin-bottom: 10px;
+        }
+
+        .product-full-item:hover .product-number {
+            color: var(--green);
+        }
+
+        .product-title {
+            font-size: 2vw;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .product-desc {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .product-full-item:hover .product-desc {
+            color: #ccc;
+        }
+
+        .product-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #888;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .product-full-item:hover .product-meta {
+            border-color: rgba(255,255,255,0.2);
+        }
+
+        .product-meta span {
+            padding: 5px 15px;
+            border: 1px solid currentColor;
+            border-radius: 20px;
+        }
+
+        /* Brand colors for product numbers */
+        .color-01 .product-number { color: #ff6b6b; }
+        .color-02 .product-number { color: #f59e0b; }
+        .color-03 .product-number { color: #10b981; }
+        .color-04 .product-number { color: #06b6d4; }
+        .color-05 .product-number { color: #8b5cf6; }
+        .color-06 .product-number { color: #ec4899; }
+        .color-07 .product-number { color: #14b8a6; }
+        .color-08 .product-number { color: #f97316; }
+        .color-09 .product-number { color: #6366f1; }
+        .color-10 .product-number { color: #84cc16; }
+
+        /* Brand Logos Section */
+        .brands-section {
+            padding: 100px 40px;
+            background: #0a0a0a;
+            color: var(--white);
+        }
+
+        .brands-section h2 {
+            text-align: center;
+            font-size: 2vw;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 60px;
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .brand-item {
+            padding: 30px;
+            border: 1px solid #333;
+            text-align: center;
+            transition: all 0.4s;
+        }
+
+        .brand-item:hover {
+            border-color: var(--green);
+            background: rgba(0,255,136,0.1);
+        }
+
+        .brand-item h3 {
+            font-size: 1.5vw;
+            margin-bottom: 10px;
+        }
+
+        .brand-item p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        .back-link {
+            display: inline-block;
+            padding: 40px;
+            font-size: 0.9rem;
+            color: #666;
+            transition: color 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--green);
+        }
+
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-full-item,
+            .product-full-item:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .product-full-images {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .brands-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .page-header h1 {
+                font-size: 6vw;
+            }
+
+            .product-title {
+                font-size: 4vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header {
+                padding: 100px 20px 40px;
+            }
+
+            .page-header h1 {
+                font-size: 8vw;
+            }
+
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-item h3 {
+                font-size: 4vw;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Logo -->
+    <div class="bglogo">RYUKEN</div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="index.html" class="nav-homelink">
+            <svg width="120" height="30" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b6b"/>
+                        <stop offset="25%" style="stop-color:#f59e0b"/>
+                        <stop offset="50%" style="stop-color:#10b981"/>
+                        <stop offset="75%" style="stop-color:#06b6d4"/>
+                        <stop offset="100%" style="stop-color:#8b5cf6"/>
+                    </linearGradient>
+                </defs>
+                <text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="url(#logoGrad)">RYUKEN</text>
+            </svg>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="contact.html" class="nav-link nav-link--cta">Contact</a>
+        </div>
+    </nav>
+
+    <main>
+        <a href="index.html" class="back-link">← Back to Home</a>
+
+        <div class="page-header">
+            <h1>Our Products</h1>
+            <p>Professional electronic components including semiconductors, connectors, and integrated circuits from leading manufacturers worldwide.</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- MCU -->
+            <div class="product-full-item color-01">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/4325456/pexels-photo-4325456.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/1534976/pexels-photo-1534976.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">01</span>
+                    <h2 class="product-title">Microcontroller Units (MCU)</h2>
+                    <p class="product-desc">We distribute a wide range of microcontrollers from leading manufacturers including STMicroelectronics, Microchip, NXP, Espressif, and more. Our MCU portfolio covers 8-bit, 16-bit, and 32-bit solutions for various applications in industrial control, automotive electronics, consumer electronics, IoT devices, and embedded systems.</p>
+                    <div class="product-meta">
+                        <span>ST</span>
+                        <span>Microchip</span>
+                        <span>NXP</span>
+                        <span>TI</span>
+                        <span>Espressif</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Memory -->
+            <div class="product-full-item color-02">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/4031918/pexels-photo-4031918.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/6927341/pexels-photo-6927341.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/5088160/pexels-photo-5088160.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">02</span>
+                    <h2 class="product-title">Memory Chips</h2>
+                    <p class="product-desc">Our memory product line includes NAND Flash, NOR Flash, SRAM, DRAM, and EEPROM from major manufacturers like Samsung, Winbond, Micron, and Macronix. Solutions for data storage, code storage, buffering, and caching applications across consumer, industrial, and automotive sectors.</p>
+                    <div class="product-meta">
+                        <span>Samsung</span>
+                        <span>Winbond</span>
+                        <span>Micron</span>
+                        <span>Macronix</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PMIC -->
+            <div class="product-full-item color-03">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/5088160/pexels-photo-5088160.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/6927341/pexels-photo-6927341.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/4325456/pexels-photo-4325456.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">03</span>
+                    <h2 class="product-title">Power Management ICs</h2>
+                    <p class="product-desc">Complete range of power management solutions including voltage regulators, DC-DC converters, LDO, battery management ICs, and power switches from TI, Analog Devices, Maxim, and ST. Essential components for efficient power delivery and battery management in portable devices, automotive, and industrial applications.</p>
+                    <div class="product-meta">
+                        <span>TI</span>
+                        <span>ADI</span>
+                        <span>Maxim</span>
+                        <span>ST</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connectors -->
+            <div class="product-full-item color-04">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/6801642/pexels-photo-6801642.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/4194852/pexels-photo-4194852.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">04</span>
+                    <h2 class="product-title">Connectors</h2>
+                    <p class="product-desc">We supply various types of connectors including board-to-board (B2B), wire-to-board, I/O interfaces, RF connectors, and USB connectors from Hirose, JAE, Molex, and Amphenol. Meeting customer demands for high-speed data transmission and precision interconnection.</p>
+                    <div class="product-meta">
+                        <span>Hirose</span>
+                        <span>JAE</span>
+                        <span>Molex</span>
+                        <span>Amphenol</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analog -->
+            <div class="product-full-item color-05">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/4088021/pexels-photo-4088021.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/1534976/pexels-photo-1534976.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/4031918/pexels-photo-4031918.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">05</span>
+                    <h2 class="product-title">Analog ICs</h2>
+                    <p class="product-desc">Comprehensive range of analog components including amplifiers, data converters, comparators, timers, and sensors from leading manufacturers. Critical building blocks for signal processing, measurement, and control in industrial, automotive, and consumer applications.</p>
+                    <div class="product-meta">
+                        <span>TI</span>
+                        <span>ADI</span>
+                        <span>ST</span>
+                        <span>Infineon</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TI -->
+            <div class="product-full-item color-06">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/4325456/pexels-photo-4325456.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/1534976/pexels-photo-1534976.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/4031918/pexels-photo-4031918.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">06</span>
+                    <h2 class="product-title">Texas Instruments (TI)</h2>
+                    <p class="product-desc">As a global semiconductor design and manufacturing company, TI offers analog chips, embedded processors, and other semiconductor products widely used in industrial, automotive, personal electronics, and communication equipment. We provide full-range supply of TI products with competitive pricing and stable supply.</p>
+                    <div class="product-meta">
+                        <span>Op-Amps</span>
+                        <span>ADC/DAC</span>
+                        <span>MSP430</span>
+                        <span>Tiva C</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ST -->
+            <div class="product-full-item color-07">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/4031918/pexels-photo-4031918.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/6927341/pexels-photo-6927341.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">07</span>
+                    <h2 class="product-title">STMicroelectronics (ST)</h2>
+                    <p class="product-desc">STMicroelectronics is a global semiconductor company offering a wide range of products including microcontrollers, sensors, power management ICs, and analog components. ST's STM32 series microcontrollers are widely used in various applications. We provide authentic ST products with stable supply and technical support.</p>
+                    <div class="product-meta">
+                        <span>STM32</span>
+                        <span>STM8</span>
+                        <span>Sensors</span>
+                        <span>Power Mgmt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NXP -->
+            <div class="product-full-item color-08">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/5088160/pexels-photo-5088160.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/6927341/pexels-photo-6927341.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/6801642/pexels-photo-6801642.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">08</span>
+                    <h2 class="product-title">NXP Semiconductors</h2>
+                    <p class="product-desc">NXP is a leading semiconductor manufacturer specializing in automotive, industrial IoT, mobile, and communication infrastructure applications. Their products include MCU, processor, RF, and analog chips. We supply NXP's complete product line for automotive electronics and industrial applications.</p>
+                    <div class="product-meta">
+                        <span>i.MX</span>
+                        <span>LPC</span>
+                        <span>Kinetis</span>
+                        <span>Layerscape</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XILINX -->
+            <div class="product-full-item color-09">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/6801642/pexels-photo-6801642.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/4194852/pexels-photo-4194852.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/4325456/pexels-photo-4325456.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">09</span>
+                    <h2 class="product-title">Xilinx (AMD)</h2>
+                    <p class="product-desc">Xilinx, now part of AMD, is a leading provider of adaptive computing solutions including FPGAs, SoCs, and ACAPs. Widely used in data centers, automotive, wireless communications, and aerospace. We provide Xilinx/AMD FPGA products including Spartan, Artix, Kintex, Virtex series, and Zynq SoCs.</p>
+                    <div class="product-meta">
+                        <span>FPGA</span>
+                        <span>SoC</span>
+                        <span>ACAP</span>
+                        <span>AI Engine</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- QUALCOMM -->
+            <div class="product-full-item color-10">
+                <div class="product-full-images">
+                    <div style="background-image: url('https://images.pexels.com/photos/4088021/pexels-photo-4088021.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                    <div style="background-image: url('https://images.pexels.com/photos/1534976/pexels-photo-1534976.jpeg?auto=compress&cs=tinysrgb&w=400');"></div>
+                </div>
+                <div class="product-full-info">
+                    <span class="product-number">10</span>
+                    <h2 class="product-title">Qualcomm Technologies</h2>
+                    <p class="product-desc">Qualcomm is a world-leading wireless technology innovator and semiconductor company. Their products include Snapdragon processors, baseband chips, RF chips, and IoT solutions widely used in smartphones, IoT, and automotive electronics. We supply Qualcomm products for your wireless and mobile applications.</p>
+                    <div class="product-meta">
+                        <span>Snapdragon</span>
+                        <span>RF</span>
+                        <span>Connectivity</span>
+                        <span>IoT Modules</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Brands Section -->
+        <div class="brands-section">
+            <h2>Our Brand Partners</h2>
+            <div class="brands-grid">
+                <div class="brand-item">
+                    <h3>TI</h3>
+                    <p>Texas Instruments</p>
+                </div>
+                <div class="brand-item">
+                    <h3>ST</h3>
+                    <p>STMicroelectronics</p>
+                </div>
+                <div class="brand-item">
+                    <h3>NXP</h3>
+                    <p>NXP Semiconductors</p>
+                </div>
+                <div class="brand-item">
+                    <h3>Xilinx</h3>
+                    <p>AMD Xilinx</p>
+                </div>
+                <div class="brand-item">
+                    <h3>Qualcomm</h3>
+                    <p>Qualcomm Technologies</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="index.html">RYUKEN</a> — Electronic Components Distributor | <a href="sitemap.xml">Sitemap</a>
+    </footer>
+</body>
+</html>

@@ -1,1525 +1,1109 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SHANGHAI RYUKEN TRADING CO.,LTD - Electronics Components Supplier</title>
+    <title>SHANGHAI RYUKEN TRADING CO., LTD.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         @font-face {
-            font-family: 'PPSupplyMono';
-            src: url('https://cdn.jsdelivr.net/gh/nickc1357/PPSupplyFonts/fonts/PPSupplyMono-Regular.woff2') format('woff2');
+            font-family: 'Unzyale';
+            src: url('https://fonts.gstatic.com/s/spacerace/v1/k3yVoLafD0t6sTTVJ-w8.woff2') format('woff2');
         }
 
         * {
             margin: 0;
             padding: 0;
+            font-size: 100%;
+            font: inherit;
             box-sizing: border-box;
         }
 
-        ::-webkit-scrollbar {
-            -webkit-appearance: none;
-            width: 0;
-            height: 0;
+        :root {
+            --white: #fff;
+            --black: #000;
+            --green: #00ff88;
+        }
+
+        html {
+            font-size: 100%;
         }
 
         body {
-            font-size: 18px;
             font-family: 'Space Grotesk', sans-serif;
-            text-rendering: optimizeLegibility;
-            -webkit-font-smoothing: antialiased;
-            color: #121212;
+            color: var(--black);
+            background: var(--white);
+        }
+
+        /* Background Logo Animation */
+        .bglogo {
+            font-size: 50vw;
+            position: fixed;
+            pointer-events: none;
+            z-index: -1;
+            top: 50%;
+            transform: translateY(-47%);
+            left: -5vw;
+            line-height: 50vw;
+            -webkit-user-select: none;
+            animation: logoani 30s alternate-reverse infinite linear;
+            opacity: 0.12;
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            background: linear-gradient(135deg, #ff6b6b, #f59e0b, #10b981, #06b6d4, #8b5cf6, #ec4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: logoani 30s alternate-reverse infinite linear, gradientMove 8s ease infinite;
+        }
+
+        @keyframes logoani {
+            from { left: -35vw; }
+            to { left: 5vw; }
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Navigation */
+        .nav {
+            border-bottom: solid 1px var(--black);
+            height: 60px;
+            line-height: 60px;
+            display: flex;
+            position: fixed;
+            width: 100%;
             background: #0a0a0a;
-            overflow-x: hidden;
-        }
-
-        button, input, li, p, ul {
-            margin: 0;
-            padding: 0;
-            border-radius: 0;
-            font-weight: inherit;
-            border: none;
-            background: none;
-        }
-
-        a {
-            color: inherit;
-            text-decoration: inherit;
-        }
-
-        /* Loading Section */
-        .loading_section {
-            position: fixed;
-            left: 0;
+            z-index: 200;
             top: 0;
-            right: 0;
-            bottom: 0;
-            background-color: #000;
-            z-index: 9999;
-            color: #fff;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-            gap: 30px;
-            padding-bottom: 50px;
         }
 
-        .loading_section .loading_message {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 17px;
-            letter-spacing: 2px;
-        }
-
-        .loading_section .loading_bar {
-            border: 1px solid #00ff88;
-            height: 20px;
-            width: 500px;
-            border-radius: 20px;
-        }
-
-        .loading_section .loading_bar .loaded_bar {
-            width: 0;
-            background: linear-gradient(90deg, #00ff88, #00d4ff);
-            height: 100%;
-            border-radius: 20px;
-            box-shadow: 0 0 20px 0 #00ff88;
-            display: flex;
-            align-items: center;
-            transition-duration: .2s;
-        }
-
-        /* Header */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            font-size: 16px;
-            z-index: 100;
-        }
-
-        .header-top {
-            position: fixed;
-            left: 40px;
-            right: 40px;
-            top: 29px;
-            display: grid;
-            grid-template-columns: auto auto 1fr auto;
-            justify-content: space-between;
-            align-items: start;
-            color: #888;
-            z-index: 100;
-        }
-
-        .company-info {
-            font-family: 'JetBrains Mono', monospace;
-            line-height: 1.4;
-        }
-
-        .company-info .name {
-            color: #00ff88;
-            font-weight: 600;
-        }
-
-        .company-info .tagline {
-            font-size: 14px;
-            color: #666;
-        }
-
-        .header-center {
-            display: flex;
-            justify-content: center;
-        }
-
-        .menu_section {
-            position: fixed;
-            width: 280px;
-            height: 40px;
-            gap: 25px;
-            justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
-            border-radius: 40px;
-            border: 1px solid #333;
-            background: rgba(255,255,255,0.05);
-            backdrop-filter: blur(10px);
-            left: calc(50% - 140px);
-            top: 20px;
-            display: flex;
-            align-items: center;
-            z-index: 100;
-        }
-
-        .menu_section a {
-            cursor: pointer;
-            color: #888;
-            transition: color 0.3s;
+        .nav-homelink {
+            margin-right: auto;
+            margin-left: 20px;
+            font-weight: 700;
             font-size: 14px;
             letter-spacing: 1px;
-        }
-
-        .menu_section a:hover,
-        .menu_section a.active {
-            color: #00ff88;
-        }
-
-        .menu_section .back_round {
-            height: 28px;
-            border-radius: 28px;
-            position: absolute;
-            z-index: -1;
-            top: 5px;
-            background-color: rgba(0, 255, 136, 0.15);
-            left: 50%;
-            width: 0;
-            transition-duration: .3s;
-        }
-
-        .menu_section a.active ~ .back_round,
-        .menu_section a:hover ~ .back_round {
-            width: 70px !important;
-        }
-
-        .menu_section a:nth-child(1).active ~ .back_round,
-        .menu_section a:nth-child(1):hover ~ .back_round { left: 15px; }
-        .menu_section a:nth-child(2).active ~ .back_round,
-        .menu_section a:nth-child(2):hover ~ .back_round { left: 105px; }
-        .menu_section a:nth-child(3).active ~ .back_round,
-        .menu_section a:nth-child(3):hover ~ .back_round { left: 195px; }
-
-        /* Main Content */
-        .contents_wrap {
-            position: relative;
-        }
-
-        /* Scroll Down Indicator */
-        .scroll_down_info {
-            position: fixed;
-            bottom: 33px;
-            left: calc(50% - 100px);
-            width: 200px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 13px;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 14px;
-            z-index: 10;
-            color: #666;
-            opacity: 0;
-            transition: opacity 0.5s;
-        }
-
-        .scroll_down_info.visible {
-            opacity: 1;
-        }
-
-        .arrow_section {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .ar_items {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 2px;
-            animation: arrow_bounce 1.5s infinite;
-        }
-
-        .ar_item {
-            width: 8px;
-            height: 8px;
-            background-color: #00ff88;
-            border-radius: 50%;
-            animation: arrow_pulse 1.5s infinite;
-        }
-
-        .ar_item:nth-child(1) { animation-delay: 0s; }
-        .ar_item:nth-child(2) { animation-delay: 0.15s; }
-        .ar_item:nth-child(3) { animation-delay: 0.3s; }
-
-        @keyframes arrow_bounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(5px); }
-        }
-
-        @keyframes arrow_pulse {
-            0%, 100% { opacity: 0.3; transform: scale(0.8); }
-            50% { opacity: 1; transform: scale(1); }
-        }
-
-        /* Intro Section */
-        .main.m1 {
-            padding-top: 18vh;
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .intro_copy {
-            text-align: center;
-            font-size: 22px;
-            line-height: 1.6;
-            max-width: 900px;
-            padding: 0 20px;
-            color: #ccc;
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
-        }
-
-        .intro_copy.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .intro_copy .highlight {
-            color: #00ff88;
-            font-weight: 600;
-        }
-
-        /* LED Section */
-        .led_section {
-            margin-top: 50px;
-            padding: 0 40px;
-            display: flex;
-            gap: 20px;
-            width: 100%;
-            max-width: 800px;
-            justify-content: center;
-        }
-
-        .led_item {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .led_item.visible {
-            animation: led_fade_in 0.5s forwards;
-        }
-
-        @keyframes led_fade_in {
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .led_item:nth-child(1).visible { animation-delay: 0.1s; }
-        .led_item:nth-child(2).visible { animation-delay: 0.2s; }
-        .led_item:nth-child(3).visible { animation-delay: 0.3s; }
-        .led_item:nth-child(4).visible { animation-delay: 0.4s; }
-
-        .led_top, .led_bottom {
-            display: flex;
-            gap: 3px;
-        }
-
-        .led_l {
-            height: 12px;
-            border-radius: 10px;
-            background: linear-gradient(180deg, rgba(0, 255, 136, 0.8), rgba(0, 255, 136, 0.1));
-            flex: 1;
-            animation: led_glow 2s infinite;
-        }
-
-        .led_l:nth-child(odd) {
-            animation-delay: 0.5s;
-        }
-
-        @keyframes led_glow {
-            0%, 100% { opacity: 0.5; }
-            50% { opacity: 1; }
-        }
-
-        .led_shadow {
-            height: 30px;
-            background: linear-gradient(180deg, rgba(0, 255, 136, 0.3), transparent);
-            border-radius: 50%;
-            filter: blur(10px);
-        }
-
-        /* Dice 3D Animation */
-        .m3_dice_section {
-            width: 100vw;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-        }
-
-        .pr_section {
-            width: 35vw;
-            height: 35vw;
-            perspective: 1200px;
-            position: relative;
-        }
-
-        .dice_items {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            animation: dice_rotate 15s infinite linear;
-        }
-
-        @keyframes dice_rotate {
-            0% { transform: translateZ(-15vw) rotateY(0deg) rotateX(10deg); }
-            100% { transform: translateZ(-15vw) rotateY(360deg) rotateX(10deg); }
-        }
-
-        .dice_items .dice_face {
-            position: absolute;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
-            border: 2px solid #00ff88;
-            box-shadow: inset 0 0 30px rgba(0, 255, 136, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 8vw;
-            color: #00ff88;
-            backface-visibility: hidden;
-        }
-
-        .dice_items .di1 { transform: translateZ(17.5vw); }
-        .dice_items .di2 { transform: rotateY(180deg) translateZ(17.5vw); }
-        .dice_items .di3 { transform: rotateY(90deg) translateZ(17.5vw); }
-        .dice_items .di4 { transform: rotateY(-90deg) translateZ(17.5vw); }
-        .dice_items .di5 { transform: rotateX(90deg) translateZ(17.5vw); }
-        .dice_items .di6 { transform: rotateX(-90deg) translateZ(17.5vw); }
-
-        .chip_symbol {
-            font-size: 12vw;
-            text-shadow: 0 0 30px #00ff88;
-        }
-
-        /* Main M2 Section */
-        .main.m2 {
-            padding: 100px 0;
-            position: relative;
-        }
-
-        .row_container {
-            display: flex;
-            flex-direction: column;
-            gap: 80px;
-        }
-
-        .row_section {
-            display: flex;
-            gap: 5vw;
-            align-items: center;
-            padding: 0 5vw;
-            opacity: 0;
-            transform: translateY(50px);
-            transition: all 0.8s ease-out;
-        }
-
-        .row_section.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .main_title {
-            font-size: 15vw;
-            font-weight: 700;
-            color: #fff;
-            letter-spacing: -0.04em;
-            line-height: 0.9;
-            flex-shrink: 0;
-        }
-
-        .main_title .accent {
-            color: #00ff88;
-            display: inline-block;
-            animation: text_glow 2s infinite;
-        }
-
-        @keyframes text_glow {
-            0%, 100% { text-shadow: 0 0 20px rgba(0, 255, 136, 0.5); }
-            50% { text-shadow: 0 0 40px rgba(0, 255, 136, 0.8), 0 0 60px rgba(0, 255, 136, 0.4); }
-        }
-
-        .main_desc {
-            flex: 1;
-            max-width: 600px;
-        }
-
-        .de_num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 14px;
-            color: #00ff88;
-            margin-bottom: 15px;
-            display: block;
-        }
-
-        .de_title {
-            font-size: 28px;
-            font-weight: 600;
-            margin-bottom: 20px;
             color: #fff;
         }
 
-        .de_contents {
-            font-size: 16px;
-            line-height: 1.8;
-            color: #999;
-        }
-
-        /* Product Grid */
-        .products_section {
-            padding: 80px 40px;
-        }
-
-        .products_section .section_header {
+        .nav-menu {
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 60px;
-        }
-
-        .section_header h2 {
-            font-size: 14px;
-            color: #666;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .products_grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
             gap: 30px;
+            margin-right: 40px;
         }
 
-        .product_card {
-            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
-            border: 1px solid #333;
-            border-radius: 12px;
-            padding: 30px;
-            transition: all 0.4s ease;
-            cursor: pointer;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .product_card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .product_card:hover::before {
-            left: 100%;
-        }
-
-        .product_card:hover {
-            border-color: #00ff88;
-            transform: translateY(-5px);
-            box-shadow: 0 10px 40px rgba(0, 255, 136, 0.1);
-        }
-
-        .product_chip {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #00ff88, #00d4ff);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            margin-bottom: 20px;
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
             transition: all 0.3s;
         }
 
-        .product_chip svg {
-            width: 50px;
-            height: 50px;
+        .nav-link:hover {
+            color: var(--green);
         }
 
-        .product_chip.green { background: linear-gradient(135deg, #00ff88, #00d4ff); }
-        .product_chip.blue { background: linear-gradient(135deg, #00d4ff, #0066ff); }
-        .product_chip.orange { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
-        .product_chip.purple { background: linear-gradient(135deg, #a855f7, #7c3aed); }
-        .product_chip.teal { background: linear-gradient(135deg, #22c55e, #16a34a); }
-        .product_chip.amber { background: linear-gradient(135deg, #f59e0b, #d97706); }
-
-        .product_img {
-            width: 100%;
-            height: 140px;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 20px;
-            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+        .nav-link--cta {
+            padding-right: 40px;
+            position: relative;
         }
 
-        .product_img img {
-            transition: transform 0.5s;
+        .nav-link--cta::after {
+            content: '→';
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.2em;
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
         }
 
-        .product_card:hover .product_img img {
-            transform: scale(1.1);
+        /* Section Base */
+        .section {
+            min-height: calc(100vh - 60px);
+            border-bottom: solid 1px var(--black);
+            scroll-margin-top: 60px;
+            position: relative;
         }
 
-        .product_brand {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            color: #00ff88;
-            margin-bottom: 8px;
-            letter-spacing: 1px;
-        }
-
-        .product_model {
-            font-size: 20px;
-            font-weight: 600;
-            color: #fff;
-            margin-bottom: 12px;
-            font-family: 'JetBrains Mono', monospace;
-        }
-
-        .product_desc {
-            font-size: 14px;
-            color: #666;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .product_meta {
-            display: flex;
-            gap: 15px;
-            font-size: 12px;
-            color: #888;
-        }
-
-        .product_meta span {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-
-        /* Categories */
-        .categories_section {
-            padding: 100px 40px;
-            background: linear-gradient(180deg, #0a0a0a, #0f0f0f);
-        }
-
-        .business_items {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 20px;
+        .section:first-of-type {
             margin-top: 60px;
         }
 
-        .bs_item {
-            padding: 20px 40px;
-            border: 1px solid #333;
-            border-radius: 50px;
-            font-size: 16px;
-            color: #888;
-            transition: all 0.3s;
-            cursor: pointer;
+        /* About Section */
+        .about {
+            padding: 80px 80px 120px 20px;
             position: relative;
-            overflow: hidden;
-        }
-
-        .bs_item::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 0;
-            height: 0;
-            background: rgba(0, 255, 136, 0.2);
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            transition: all 0.4s;
-        }
-
-        .bs_item:hover::before {
-            width: 300px;
-            height: 300px;
-        }
-
-        .bs_item:hover {
-            border-color: #00ff88;
-            color: #00ff88;
-        }
-
-        /* Footer */
-        footer {
-            height: 100vh;
             display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            position: relative;
-            padding: 30px 40px;
-            box-sizing: border-box;
-            background: #0a0a0a;
-        }
-
-        .main_copy {
-            position: absolute;
-            left: 0;
-            right: 0;
-            display: flex;
-            justify-content: center;
-            top: calc(50% - 100px);
-        }
-
-        #say_canvas {
-            filter: flipv;
-        }
-
-        .deco_img {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-            position: absolute;
-        }
-
-        .deco_img.left {
-            left: 40px;
-            top: 40px;
-        }
-
-        .deco_img.right {
-            right: 40px;
-            bottom: 120px;
-        }
-
-        .deco_img svg {
-            width: 30px;
-            height: 30px;
-            fill: #00ff88;
-            opacity: 0.5;
-            animation: deco_rotate 10s linear infinite;
-        }
-
-        @keyframes deco_rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .bottom_section {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
             align-items: center;
+        }
+
+        .verticalcenter {
+            max-width: 90%;
+        }
+
+        .text-l {
+            font-size: 3.5vw;
+            line-height: 4.2vw;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+
+        .text-l .small {
+            display: block;
+            font-size: 1rem;
+            color: var(--green);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .text-m {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+
+        .text-m p {
+            margin-bottom: 1.5rem;
+        }
+
+        .text-uppercase {
+            text-transform: uppercase;
+        }
+
+        .about-scrolldown {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3vw;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Products Section - Accordion Style */
+        .products {
+            padding: 0;
+        }
+
+        .products-list {
+            display: flex;
+            height: calc(66.67vh - 40px);
+        }
+
+        .products-list-item {
+            border-right: solid 1px var(--black);
+            overflow: hidden;
+            position: relative;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            cursor: pointer;
+        }
+
+        .products-list-item:last-child {
+            border-right: none;
+        }
+
+        /* Product Colors */
+        .products-list-item.color-01 .products-list-item-info { background: #ff6b6b; }
+        .products-list-item.color-02 .products-list-item-info { background: #f59e0b; }
+        .products-list-item.color-03 .products-list-item-info { background: #10b981; }
+        .products-list-item.color-04 .products-list-item-info { background: #06b6d4; }
+        .products-list-item.color-05 .products-list-item-info { background: #8b5cf6; }
+        .products-list-item.color-06 .products-list-item-info { background: #ec4899; }
+        .products-list-item.color-07 .products-list-item-info { background: #14b8a6; }
+        .products-list-item.color-08 .products-list-item-info { background: #f97316; }
+        .products-list-item.color-09 .products-list-item-info { background: #6366f1; }
+        .products-list-item.color-10 .products-list-item-info { background: #84cc16; }
+
+        .products-list-item.color-01:hover .products-list-item-info,
+        .products-list-item.color-01.products-list-item--active .products-list-item-info { background: #ff6b6b; }
+        .products-list-item.color-02:hover .products-list-item-info,
+        .products-list-item.color-02.products-list-item--active .products-list-item-info { background: #f59e0b; }
+        .products-list-item.color-03:hover .products-list-item-info,
+        .products-list-item.color-03.products-list-item--active .products-list-item-info { background: #10b981; }
+        .products-list-item.color-04:hover .products-list-item-info,
+        .products-list-item.color-04.products-list-item--active .products-list-item-info { background: #06b6d4; }
+        .products-list-item.color-05:hover .products-list-item-info,
+        .products-list-item.color-05.products-list-item--active .products-list-item-info { background: #8b5cf6; }
+        .products-list-item.color-06:hover .products-list-item-info,
+        .products-list-item.color-06.products-list-item--active .products-list-item-info { background: #ec4899; }
+        .products-list-item.color-07:hover .products-list-item-info,
+        .products-list-item.color-07.products-list-item--active .products-list-item-info { background: #14b8a6; }
+        .products-list-item.color-08:hover .products-list-item-info,
+        .products-list-item.color-08.products-list-item--active .products-list-item-info { background: #f97316; }
+        .products-list-item.color-09:hover .products-list-item-info,
+        .products-list-item.color-09.products-list-item--active .products-list-item-info { background: #6366f1; }
+        .products-list-item.color-10:hover .products-list-item-info,
+        .products-list-item.color-10.products-list-item--active .products-list-item-info { background: #84cc16; }
+
+        .products-list-item-info {
+            width: 8vw;
+            min-width: 80px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            writing-mode: vertical-lr;
+            text-orientation: mixed;
+            padding: 20px 0;
+            font-size: 2.5vw;
+            font-weight: 600;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+            background: var(--white);
             position: relative;
             z-index: 10;
         }
 
-        .logo_section {
-            margin-bottom: 30px;
+        .products-list-item:not(.products-list-item--inactive) .products-list-item-info:hover {
+            background: var(--black);
+            color: var(--white);
         }
 
-        .logo_section h2 {
-            font-size: 28px;
+        .products-list-item--active .products-list-item-info {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .products-list-item-info-name .small {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 400;
+            margin-top: 15px;
+            color: var(--green);
+            writing-mode: horizontal-tb;
+            transform: rotate(180deg);
+        }
+
+        .products-list-item--active .products-list-item-info-name .small {
+            color: var(--green);
+        }
+
+        .products-list-item-number {
+            position: absolute;
+            bottom: 20px;
+            font-size: 1.5vw;
+            font-weight: 500;
+        }
+
+        .products-list-item-content {
+            position: absolute;
+            top: 0;
+            left: 8vw;
+            right: 0;
+            bottom: 0;
+            background: var(--white);
+            display: none;
+            overflow: hidden;
+        }
+
+        .products-list-item--active {
+            flex: 1;
+        }
+
+        .products-list-item--active .products-list-item-content {
+            display: flex;
+        }
+
+        .products-list-item--inactive {
+            width: calc((100vw - 70vw) / 4);
+            min-width: 60px;
+        }
+
+        .products-list-item--inactive:hover {
+            width: 12vw;
+        }
+
+        .products-list-item-content-main {
+            flex: 1;
+            display: flex;
+            overflow: auto;
+        }
+
+        .products-list-item-content-images {
+            width: 50%;
+            display: flex;
+            border-right: solid 1px var(--black);
+        }
+
+        .products-list-item-content-images > div {
+            width: 50%;
+            height: 50vh;
+            background-size: cover;
+            background-position: center;
+            border-right: solid 1px var(--black);
+        }
+
+        .products-list-item-content-images > div:last-child {
+            border-right: none;
+        }
+
+        .products-list-item-content-text {
+            width: 50%;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .products-list-item-content-text h3 {
+            font-size: 2vw;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .products-list-item-content-text p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .products-list-item-content-meta {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .products-list-item-content-meta span {
+            display: inline-block;
+            margin-right: 20px;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .products-list-item-content-link {
+            display: block;
+            height: 60px;
+            line-height: 60px;
+            padding: 0 30px;
+            background: var(--white);
+            border-top: solid 1px var(--black);
+            text-decoration: none;
+            color: var(--black);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.6s;
+        }
+
+        .products-list-item-content-link:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Contact Section - Grid Layout */
+        .contact {
+            min-height: initial;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            border-bottom: none;
+        }
+
+        .contact > div {
+            grid-column: span 1;
+            grid-row: span 1;
+            border-right: solid 1px var(--black);
+            border-bottom: solid 1px var(--black);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact > div:nth-child(5),
+        .contact > div:nth-child(6),
+        .contact > div:nth-child(7),
+        .contact > div:nth-child(8),
+        .contact > div:nth-child(9),
+        .contact > div:nth-child(10) {
+            border-bottom: none;
+        }
+
+        .contact > div:nth-child(6) {
+            border-right: none;
+        }
+
+        .contact a, .contact span {
+            display: block;
+            padding: 20px;
+            text-decoration: none;
+            color: var(--black);
+            font-size: 0.9rem;
+            transition: all 0.6s;
+            text-align: center;
+        }
+
+        .contact a:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        .contact-logo {
+            grid-row: span 2;
+            grid-column: span 1;
+        }
+
+        .contact-logo-content {
+            font-size: 1.5vw;
             font-weight: 700;
-            color: #00ff88;
             letter-spacing: 2px;
         }
 
-        .footer_info {
+        .contact-logo-content .subtitle {
+            display: block;
+            font-size: 0.9rem;
+            color: var(--green);
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px;
             display: flex;
-            gap: 40px;
-            font-size: 14px;
-            color: #666;
-            margin-top: 20px;
-        }
-
-        .footer_info a {
-            color: #888;
-            transition: color 0.3s;
-        }
-
-        .footer_info a:hover {
-            color: #00ff88;
-        }
-
-        .info_copy {
-            font-size: 14px;
-            line-height: 1.8;
-            color: #555;
-            text-align: center;
-            max-width: 600px;
-            margin-top: 40px;
-        }
-
-        /* Contact Section */
-        .contact {
-            padding: 150px 40px 100px;
-        }
-
-        .contact .main_title {
-            text-align: center;
-            font-size: 4vw;
-            text-transform: uppercase;
-            line-height: 1.2;
-            margin-bottom: 30px;
-        }
-
-        .tag_items {
-            display: flex;
+            align-items: center;
             justify-content: center;
-            gap: 10px;
-            flex-wrap: wrap;
         }
 
-        .tag_item {
-            padding: 8px 20px;
-            border: 1px solid #333;
-            border-radius: 20px;
-            font-size: 14px;
-            color: #888;
-            transition: all 0.3s;
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            max-width: 1200px;
         }
 
-        .tag_item:hover {
-            border-color: #00ff88;
-            color: #00ff88;
+        .service-item {
+            padding: 40px;
+            border: 1px solid var(--black);
+            transition: all 0.4s;
         }
 
-        .input_section {
-            max-width: 800px;
-            margin: 60px auto 0;
+        .service-item:hover {
+            background: var(--black);
+            color: var(--white);
         }
 
-        .input_section form {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 20px;
+        .service-item:hover .service-number {
+            color: var(--green);
         }
 
-        .input_item {
-            width: calc(50% - 10px);
+        .service-number {
+            font-size: 3vw;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--green);
         }
 
-        .input_item.full {
-            width: 100%;
-        }
-
-        .input_item label {
-            display: block;
-            margin-bottom: 10px;
-            font-size: 14px;
-            color: #888;
-        }
-
-        .input_item input,
-        .input_item textarea {
-            width: 100%;
-            padding: 15px;
-            background: #1a1a1a;
-            border: 1px solid #333;
-            color: #fff;
-            font-size: 16px;
-            font-family: inherit;
-            transition: all 0.3s;
-        }
-
-        .input_item input:focus,
-        .input_item textarea:focus {
-            outline: none;
-            border-color: #00ff88;
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
-        }
-
-        .input_item textarea {
-            min-height: 150px;
-            resize: vertical;
-        }
-
-        .submit_bt {
-            width: 100%;
-            max-width: 300px;
-            margin: 30px auto;
-            display: block;
-            padding: 18px 40px;
-            background: linear-gradient(135deg, #00ff88, #00d4ff);
-            border: none;
-            border-radius: 30px;
-            font-size: 16px;
+        .service-title {
+            font-size: 1.5vw;
             font-weight: 600;
-            color: #000;
-            cursor: pointer;
-            transition: all 0.3s;
+            margin-bottom: 15px;
         }
 
-        .submit_bt:hover {
-            transform: scale(1.05);
-            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        .service-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #555;
         }
 
-        /* Animations */
-        .fade_in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+        .service-item:hover .service-desc {
+            color: #ccc;
         }
 
-        .fade_in.visible {
-            opacity: 1;
-            transform: translateY(0);
+        .service-item {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .view-all-link {
+            display: inline-block;
+            padding: 15px 40px;
+            border: 1px solid var(--black);
+            text-decoration: none;
+            color: var(--black);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s;
+        }
+
+        .view-all-link:hover {
+            background: var(--black);
+            color: var(--white);
+        }
+
+        /* Footer */
+        .footer {
+            height: 60px;
+            line-height: 60px;
+            padding: 0 20px;
+            text-align: center;
+            border-top: solid 1px var(--black);
+            font-size: 0.85rem;
+            color: #666;
         }
 
         /* Responsive */
-        @media screen and (max-width: 768px) {
-            .header-top {
-                display: none;
+        @media (max-width: 1024px) {
+            .products-list {
+                display: block;
+                height: auto;
             }
 
-            .menu_section {
-                width: 250px;
-                left: calc(50% - 125px);
-                gap: 15px;
+            .products-list-item {
+                border-right: none;
+                border-bottom: solid 1px var(--black);
+                min-height: 80px;
             }
 
-            .intro_copy {
-                font-size: 16px;
+            .products-list-item-info {
+                width: 100%;
+                height: 80px;
+                writing-mode: horizontal-tb;
+                flex-direction: row;
+                justify-content: space-between;
                 padding: 0 20px;
+                font-size: 5vw;
             }
 
-            .led_section {
-                padding: 0 20px;
+            .products-list-item-number {
+                position: static;
+                font-size: 4vw;
             }
 
-            .row_section {
+            .products-list-item-info-name .small {
+                writing-mode: horizontal-tb;
+                transform: none;
+                margin-top: 0;
+                margin-left: 10px;
+            }
+
+            .products-list-item--active {
+                min-height: calc(100vh - 140px);
+            }
+
+            .products-list-item-content-main {
                 flex-direction: column;
-                padding: 0 20px;
             }
 
-            .main_title {
-                font-size: 20vw;
-                text-align: center;
-            }
-
-            .main_desc {
-                max-width: 100%;
-            }
-
-            .products_section,
-            .categories_section {
-                padding: 60px 20px;
-            }
-
-            .contact {
-                padding: 100px 20px 60px;
-            }
-
-            .contact .main_title {
-                font-size: 8vw;
-            }
-
-            .input_item {
+            .products-list-item-content-images,
+            .products-list-item-content-text {
                 width: 100%;
             }
 
-            footer {
-                padding: 20px;
-                height: auto;
-                min-height: 100vh;
+            .products-list-item-content-images > div {
+                width: 50%;
+                height: 30vh;
             }
 
-            .deco_img {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .text-l {
+                font-size: 5vw;
+                line-height: 6vw;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
                 display: none;
             }
 
-            .footer_info {
-                flex-direction: column;
-                gap: 15px;
-                text-align: center;
+            .about {
+                padding: 40px 20px 80px;
             }
 
-            .visual-showcase > div:last-child {
-                grid-template-columns: repeat(2, 1fr) !important;
+            .products-list-item-info {
+                font-size: 6vw;
+            }
+
+            .products-list-item-number {
+                font-size: 5vw;
+            }
+
+            .text-l {
+                font-size: 6vw;
+                line-height: 7vw;
+            }
+
+            .text-m {
+                font-size: 1rem;
+            }
+
+            .contact {
+                display: block;
+            }
+
+            .contact > div {
+                border-right: none !important;
+            }
+
+            .services {
+                padding: 40px 20px;
+            }
+
+            .service-title {
+                font-size: 1.2rem;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Loading Section -->
-    <div class="loading_section" id="loadingSection">
-        <div class="loading_message">LOADING <span class="loading_percent">0</span>%</div>
-        <div class="loading_bar">
-            <div class="loaded_bar"></div>
-        </div>
-        <p style="font-size: 14px; color: #666; text-align: center; max-width: 500px; margin-top: 20px;">
-            Professional Electronic Components Distributor<br/>
-            Semiconductors & Connectors Solutions
-        </p>
-    </div>
+    <!-- Background Logo -->
+    <div class="bglogo">RYUKEN</div>
 
-    <!-- Header -->
-    <header>
-        <div class="header-top">
-            <div class="company-info">
-                <div class="name">RYUKEN</div>
-                <div class="tagline">Electronics Trading</div>
-            </div>
-            <div class="header-center"></div>
-            <div></div>
-            <div class="company-info" style="text-align: right;">
-                <div>Shanghai, China</div>
-                <div style="font-size: 12px; color: #555;">Global Distribution</div>
-            </div>
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#about" class="nav-homelink">
+            <svg width="120" height="30" viewBox="0 0 120 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ff6b6b"/>
+                        <stop offset="25%" style="stop-color:#f59e0b"/>
+                        <stop offset="50%" style="stop-color:#10b981"/>
+                        <stop offset="75%" style="stop-color:#06b6d4"/>
+                        <stop offset="100%" style="stop-color:#8b5cf6"/>
+                    </linearGradient>
+                </defs>
+                <text x="0" y="24" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="22" fill="url(#logoGrad)">RYUKEN</text>
+            </svg>
+        </a>
+        <div class="nav-menu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="products.html" class="nav-link">Products</a>
+            <a href="services.html" class="nav-link">Services</a>
+            <a href="contact.html" class="nav-link nav-link--cta">Contact</a>
         </div>
-        <nav class="menu_section">
-            <a href="#home" class="active">HOME</a>
-            <a href="#products">PRODUCTS</a>
-            <a href="#contact">CONTACT</a>
-            <div class="back_round"></div>
-        </nav>
-    </header>
+    </nav>
 
-    <main class="contents_wrap">
-        <!-- Scroll Down Indicator -->
-        <div class="scroll_down_info" id="scrollIndicator">
-            <div class="arrow_section">
-                <div class="ar_items">
-                    <div class="ar_item"></div>
-                    <div class="ar_item"></div>
-                    <div class="ar_item"></div>
+    <main>
+        <!-- About Section -->
+        <section class="section about" id="about">
+            <div class="verticalcenter">
+                <h1 class="text-l text-uppercase">
+                    SHANGHAI RYUKEN TRADING CO., LTD.
+                    <span class="small">Electronic Components Distributor</span>
+                </h1>
+                <div class="text-m">
+                    <p>Shanghai Ryuken Trading Co., Ltd. is a professional electronic components distributor headquartered in Shanghai, specializing in the supply of semiconductors and connectors.</p>
+                    <p>We provide global customers with integrated solutions including component sourcing, inventory management, and technical support. Adhering to the principle of "Customer First, Technology Driven", we implement strict supplier qualification and quality control processes.</p>
                 </div>
             </div>
-            PLEASE SCROLL DOWN
-        </div>
-
-        <!-- Main Section 1 - Intro -->
-        <div class="main m1" id="home">
-            <h1 class="intro_copy" id="introCopy">
-                Shanghai Ryuken Trading Co., Ltd. is a professional electronic components distributor 
-                headquartered in Shanghai, specializing in the supply of 
-                <span class="highlight">semiconductors</span> and 
-                <span class="highlight">connectors</span>. 
-                We provide global customers with integrated solutions including component sourcing, 
-                inventory management, and technical support.
-            </h1>
-
-            <div class="led_section" id="ledSection">
-                <div class="led_item">
-                    <div class="led_top">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_bottom">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_shadow"></div>
-                </div>
-                <div class="led_item">
-                    <div class="led_top">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_bottom">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_shadow"></div>
-                </div>
-                <div class="led_item">
-                    <div class="led_top">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_bottom">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_shadow"></div>
-                </div>
-                <div class="led_item">
-                    <div class="led_top">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_bottom">
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                        <div class="led_l"></div>
-                    </div>
-                    <div class="led_shadow"></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- 3D Dice Section -->
-        <div class="m3_dice_section">
-            <div class="pr_section">
-                <div class="dice_items">
-                    <div class="dice_face di1">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 40%; height: 40%;">
-                            <rect x="4" y="4" width="16" height="16" rx="2"/>
-                            <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </div>
-                    <div class="dice_face di2">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 40%; height: 40%;">
-                            <rect x="4" y="4" width="16" height="16" rx="2"/>
-                            <path d="M8 4V2M12 4V2M16 4V2M8 20v2M12 20v2M16 20v2"/>
-                            <path d="M4 8h16M4 12h16M4 16h16"/>
-                        </svg>
-                    </div>
-                    <div class="dice_face di3">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 40%; height: 40%;">
-                            <rect x="2" y="8" width="20" height="8" rx="1"/>
-                            <path d="M6 8V6M10 8V6M14 8V6M18 8V6M6 16v2M10 16v2M14 16v2M18 16v2"/>
-                        </svg>
-                    </div>
-                    <div class="dice_face di4">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 40%; height: 40%;">
-                            <rect x="3" y="3" width="8" height="8" rx="1"/>
-                            <rect x="13" y="13" width="8" height="8" rx="1"/>
-                            <path d="M11 7h6M7 11v6"/>
-                        </svg>
-                    </div>
-                    <div class="dice_face di5">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 40%; height: 40%;">
-                            <circle cx="12" cy="12" r="8"/>
-                            <path d="M12 4v2M12 18v2M4 12h2M18 12h2"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </div>
-                    <div class="dice_face di6">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="width: 50%; height: 50%;">
-                            <rect x="3" y="3" width="18" height="18" rx="3"/>
-                            <path d="M8 3v18M16 3v18M3 8h18M3 16h18"/>
-                            <circle cx="12" cy="12" r="3"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Main Section 2 - Features -->
-        <div class="main m2">
-            <div class="row_container">
-                <div class="row_section">
-                    <div class="main_title">
-                        <span class="accent">SEMI</span>CONDUCTORS
-                    </div>
-                    <div class="main_desc">
-                        <span class="de_num">(01)</span>
-                        <h3 class="de_title">Chip Distribution</h3>
-                        <p class="de_contents">
-                            We distribute a wide range of integrated circuits (ICs) from multiple brands, 
-                            including microcontrollers (MCU), power management ICs (PMIC), memory chips, 
-                            and analog chips. Widely used in industrial control, automotive electronics, 
-                            communication devices, and consumer electronics.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="row_section">
-                    <div class="main_desc">
-                        <span class="de_num">(02)</span>
-                        <h3 class="de_title">Connector Portfolio</h3>
-                        <p class="de_contents">
-                            We supply various types of connectors, such as board-to-board (B2B), 
-                            wire-to-board, I/O interfaces, and RF connectors, meeting customer demands 
-                            for high-speed data transmission and precision interconnection.
-                        </p>
-                    </div>
-                    <div class="main_title">
-                        <span class="accent">CONN</span>ECTORS
-                    </div>
-                </div>
-
-                <div class="row_section">
-                    <div class="main_title">
-                        <span class="accent">VALU</span>E
-                    </div>
-                    <div class="main_desc">
-                        <span class="de_num">(03)</span>
-                        <h3 class="de_title">Customer First, Technology Driven</h3>
-                        <p class="de_contents">
-                            Adhering to the principle of "Customer First, Technology Driven", we implement 
-                            strict supplier qualification and quality control processes to ensure component 
-                            reliability and supply chain stability, striving to be a trusted long-term partner.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
+            <a class="about-scrolldown" href="#products">↓</a>
+        </section>
 
         <!-- Products Section -->
-        <section class="products_section" id="products" style="position: relative;">
-            <div class="section-bg products-bg"></div>
-            <div class="section_header fade_in">
-                <h2>Featured Products</h2>
-            </div>
-            <div class="products_grid">
-                <div class="product_card fade_in">
-                    <div class="product_img">
-                        <img src="https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?w=400&q=80" alt="STM32 MCU" style="width: 100%; height: 100%; object-fit: cover;">
+        <section class="section products" id="products">
+            <div class="products-list">
+                <!-- MCU -->
+                <div class="products-list-item color-01" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            MCU
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">01</span>
                     </div>
-                    <div class="product_brand">STMicroelectronics</div>
-                    <div class="product_model">STM32F407VGT6</div>
-                    <div class="product_desc">ARM Cortex-M4 32-bit MCU with FPU, 168MHz, 1MB Flash</div>
-                    <div class="product_meta">
-                        <span>LQFP-100</span>
-                        <span>5,000+ pcs</span>
-                    </div>
-                </div>
-
-                <div class="product_card fade_in">
-                    <div class="product_img">
-                        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80" alt="Jetson Nano" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                    <div class="product_brand">NVIDIA</div>
-                    <div class="product_model">Jetson Nano</div>
-                    <div class="product_desc">Edge AI computing module with 128-core Maxwell GPU</div>
-                    <div class="product_meta">
-                        <span>Module</span>
-                        <span>1,000+ pcs</span>
-                    </div>
-                </div>
-
-                <div class="product_card fade_in">
-                    <div class="product_img">
-                        <img src="https://images.unsplash.com/photo-1563704328066-756518a9ace4?w=400&q=80" alt="ESP32" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                    <div class="product_brand">Espressif</div>
-                    <div class="product_model">ESP32-WROOM-32E</div>
-                    <div class="product_desc">Dual-core WiFi + Bluetooth 5.0 module, 4MB Flash</div>
-                    <div class="product_meta">
-                        <span>SMD</span>
-                        <span>10,000+ pcs</span>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/4325456/pexels-photo-4325456.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/1534976/pexels-photo-1534976.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Microcontroller Units (MCU)</h3>
+                                <p>We distribute a wide range of microcontrollers from leading manufacturers including STMicroelectronics, Microchip, NXP, Espressif, and more. Our MCU portfolio covers 8-bit, 16-bit, and 32-bit solutions for various applications.</p>
+                                <p>Applications: Industrial control, automotive electronics, consumer electronics, IoT devices, and embedded systems.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: ST, Microchip, NXP, Espressif, TI</span>
+                                    <span>Package: LQFP, QFN, BGA, TSSOP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
                     </div>
                 </div>
 
-                <div class="product_card fade_in">
-                    <div class="product_img">
-                        <img src="https://images.unsplash.com/photo-1601132359864-c974e79890ac?w=400&q=80" alt="Intel CPU" style="width: 100%; height: 100%; object-fit: cover;">
+                <!-- Memory -->
+                <div class="products-list-item color-02" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            MEMORY
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">02</span>
                     </div>
-                    <div class="product_brand">Intel</div>
-                    <div class="product_model">N100</div>
-                    <div class="product_desc">12th Gen Alder Lake-N processor, 4 cores, 6W TDP</div>
-                    <div class="product_meta">
-                        <span>BGA</span>
-                        <span>500+ pcs</span>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/4031918/pexels-photo-4031918.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Memory Chips</h3>
+                                <p>Our memory product line includes NAND Flash, NOR Flash, SRAM, DRAM, and EEPROM from major manufacturers like Samsung, Winbond, Micron, and Macronix.</p>
+                                <p>Solutions for data storage, code storage, buffering, and caching applications across consumer, industrial, and automotive sectors.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: Samsung, Winbond, Micron, Macronix</span>
+                                    <span>Capacity: 1Mb - 128Gb</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
                     </div>
                 </div>
 
-                <div class="product_card fade_in">
-                    <div class="product_img">
-                        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=400&q=80" alt="Flash Memory" style="width: 100%; height: 100%; object-fit: cover;">
+                <!-- PMIC -->
+                <div class="products-list-item color-03" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            PMIC
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">03</span>
                     </div>
-                    <div class="product_brand">Winbond</div>
-                    <div class="product_model">W25Q128JVSIQ</div>
-                    <div class="product_desc">SPI Flash 128Mbit, Dual/Quad SPI, 104MHz</div>
-                    <div class="product_meta">
-                        <span>SOIC-8</span>
-                        <span>12,000+ pcs</span>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/5088160/pexels-photo-5088160.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/6927341/pexels-photo-6927341.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Power Management ICs</h3>
+                                <p>Complete range of power management solutions including voltage regulators, DC-DC converters, LDO, battery management ICs, and power switches from TI, Analog Devices, Maxim, and ST.</p>
+                                <p>Essential components for efficient power delivery and battery management in portable devices, automotive, and industrial applications.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: TI, ADI, Maxim, ST, Infineon</span>
+                                    <span>Type: LDO, DC-DC, BMS, charger IC</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
                     </div>
                 </div>
 
-                <div class="product_card fade_in">
-                    <div class="product_img">
-                        <img src="https://images.unsplash.com/photo-1555664424-778a1e5e1b48?w=400&q=80" alt="ATMEGA" style="width: 100%; height: 100%; object-fit: cover;">
+                <!-- Connectors -->
+                <div class="products-list-item color-04" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            CONNECTORS
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">04</span>
                     </div>
-                    <div class="product_brand">Microchip</div>
-                    <div class="product_model">ATMEGA328P-AU</div>
-                    <div class="product_desc">8-bit AVR MCU, 32KB Flash, Arduino compatible</div>
-                    <div class="product_meta">
-                        <span>TQFP-32</span>
-                        <span>15,000+ pcs</span>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/6801642/pexels-photo-6801642.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/4194852/pexels-photo-4194852.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Connectors</h3>
+                                <p>We supply various types of connectors including board-to-board (B2B), wire-to-board, I/O interfaces, RF connectors, and USB connectors from Hirose, JAE, Molex, and Amphenol.</p>
+                                <p>Meeting customer demands for high-speed data transmission and precision interconnection in consumer electronics, automotive, and industrial applications.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: Hirose, JAE, Molex, Amphenol, TE</span>
+                                    <span>Type: B2B, W2B, RF, USB, HDMI</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
+                    </div>
+                </div>
+
+                <!-- Analog IC -->
+                <div class="products-list-item color-05" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            ANALOG
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">05</span>
+                    </div>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/4088021/pexels-photo-4088021.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/1534976/pexels-photo-1534976.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Analog ICs</h3>
+                                <p>Comprehensive range of analog components including amplifiers, data converters, comparators, timers, and sensors from leading manufacturers.</p>
+                                <p>Critical building blocks for signal processing, measurement, and control in industrial, automotive, and consumer applications.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: TI, ADI, ST, Infineon, ON Semi</span>
+                                    <span>Type: Op-Amp, ADC, DAC, Comparator</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
+                    </div>
+                </div>
+
+                <!-- TI -->
+                <div class="products-list-item color-06" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            TI
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">06</span>
+                    </div>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/4325456/pexels-photo-4325456.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/1534976/pexels-photo-1534976.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Microcontroller Units (MCU)</h3>
+                                <p>As a global semiconductor design and manufacturing company, TI offers analog chips, embedded processors, and other semiconductor products widely used in industrial, automotive, personal electronics, and communication equipment.</p>
+                                <p>We provide full-range supply of TI products including analog ICs, DSP, MCU, and power management chips with competitive pricing and stable supply.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: TI, Analog Devices, Maxim, ST</span>
+                                    <span>Package: LQFP, QFN, BGA, TSSOP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
+                    </div>
+                </div>
+
+                <!-- ST -->
+                <div class="products-list-item color-07" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            ST
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">07</span>
+                    </div>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/4031918/pexels-photo-4031918.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Memory Chips</h3>
+                                <p>STMicroelectronics is a global semiconductor company offering a wide range of products including microcontrollers, sensors, power management ICs, and analog components. ST's STM32 series microcontrollers are widely used in various applications.</p>
+                                <p>As an authorized distributor, we provide authentic ST products with stable supply and technical support for STM32, STPM, and other product lines.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: ST, Samsung, Winbond, Micron</span>
+                                    <span>Package: LQFP, QFN, BGA, SOP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
+                    </div>
+                </div>
+
+                <!-- NXP -->
+                <div class="products-list-item color-08" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            NXP
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">08</span>
+                    </div>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/5088160/pexels-photo-5088160.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/6927341/pexels-photo-6927341.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Power Management ICs</h3>
+                                <p>NXP is a leading semiconductor manufacturer specializing in automotive, industrial IoT, mobile, and communication infrastructure applications. Their products include MCU, processor, RF, and analog chips.</p>
+                                <p>We supply NXP's complete product line including i.MX application processors, LPC/Kinetis microcontrollers, and power management solutions for automotive electronics and industrial applications.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: NXP, TI, Infineon, Renesas</span>
+                                    <span>Package: LDO, DC-DC, BMS, Charger</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
+                    </div>
+                </div>
+
+                <!-- XILINX -->
+                <div class="products-list-item color-09" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            XILINX
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">09</span>
+                    </div>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/4088021/pexels-photo-4088021.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/4194852/pexels-photo-4194852.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>FPGA & SoC</h3>
+                                <p>Xilinx, now part of AMD, is a leading provider of adaptive computing solutions including FPGAs, SoCs, and ACAPs. Xilinx products are widely used in data centers, automotive, wireless communications, and aerospace.</p>
+                                <p>We provide Xilinx/AMD FPGA products including Spartan, Artix, Kintex, Virtex series, and Zynq SoCs for your development and production needs.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: Xilinx, Intel, Lattice, Microsemi</span>
+                                    <span>Package: BGA, CLCC, PLCC, QFP</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="#contact">Request Quote →</a>
+                    </div>
+                </div>
+
+                <!-- QUALCOMM -->
+                <div class="products-list-item color-10" onclick="toggleProduct(this)">
+                    <div class="products-list-item-info">
+                        <div class="products-list-item-info-name">
+                            QUALCOMM
+                            <span class="small">RYUKEN</span>
+                        </div>
+                        <span class="products-list-item-number">10</span>
+                    </div>
+                    <div class="products-list-item-content">
+                        <div class="products-list-item-content-main">
+                            <div class="products-list-item-content-images">
+                                <div style="background-image: url('https://images.pexels.com/photos/6801642/pexels-photo-6801642.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                                <div style="background-image: url('https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=600');"></div>
+                            </div>
+                            <div class="products-list-item-content-text">
+                                <h3>Wireless & RF Modules</h3>
+                                <p>Qualcomm is a world-leading wireless technology innovator and semiconductor company. Their products include Snapdragon processors, baseband chips, RF chips, and IoT solutions widely used in smartphones, IoT, and automotive electronics.</p>
+                                <p>We supply Qualcomm products including Snapdragon SoCs, RF Front-End, power management ICs, and connectivity solutions for your wireless and mobile applications.</p>
+                                <div class="products-list-item-content-meta">
+                                    <span>Brands: Qualcomm, MediaTek, Broadcom, Skyworks</span>
+                                    <span>Package: BGA, LGA, QFN, Module</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a class="products-list-item-content-link" href="contact.html">Request Quote →</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Categories Section -->
-        <section class="categories_section">
-            <div class="section_header fade_in" style="text-align: center;">
-                <h2>Core Products</h2>
+        <!-- Services Section -->
+        <section class="section services" id="services">
+            <div class="services-grid">
+                <a href="services.html" class="service-item">
+                    <div class="service-number">01</div>
+                    <h3 class="service-title">Component Sourcing</h3>
+                    <p class="service-desc">Global procurement network to source hard-to-find and obsolete components. We leverage relationships with authorized distributors and established supply chains worldwide.</p>
+                </a>
+                <a href="services.html" class="service-item">
+                    <div class="service-number">02</div>
+                    <h3 class="service-title">Inventory Management</h3>
+                    <p class="service-desc">Strategic inventory stocking programs tailored to your production schedules. Just-in-time delivery and consignment options available for seamless production support.</p>
+                </a>
+                <a href="services.html" class="service-item">
+                    <div class="service-number">03</div>
+                    <h3 class="service-title">Technical Support</h3>
+                    <p class="service-desc">Expert technical consultation for component selection, alternative recommendations, and application guidance. We help optimize your BOM for cost and availability.</p>
+                </a>
             </div>
-            <div class="business_items">
-                <div class="bs_item">MCU</div>
-                <div class="bs_item">PMIC</div>
-                <div class="bs_item">Memory</div>
-                <div class="bs_item">Analog IC</div>
-                <div class="bs_item">B2B</div>
-                <div class="bs_item">Wire-to-Board</div>
-                <div class="bs_item">I/O Interface</div>
-                <div class="bs_item">RF</div>
-                <div class="bs_item">Automotive</div>
-                <div class="bs_item">Industrial</div>
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="services.html" class="view-all-link">View All Services →</a>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section class="contact" id="contact">
-            <h2 class="main_title fade_in">Get In Touch</h2>
-            <div class="tag_items fade_in">
-                <span class="tag_item">Quote Request</span>
-                <span class="tag_item">Technical Support</span>
-                <span class="tag_item">Partnership</span>
-                <span class="tag_item">Custom Solution</span>
+        <section class="section contact" id="contact">
+            <div class="contact-logo">
+                <svg width="140" height="50" viewBox="0 0 140 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="contactLogoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#ff6b6b"/>
+                            <stop offset="25%" style="stop-color:#f59e0b"/>
+                            <stop offset="50%" style="stop-color:#10b981"/>
+                            <stop offset="75%" style="stop-color:#06b6d4"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                    <text x="5" y="35" font-family="'Space Grotesk', sans-serif" font-weight="700" font-size="32" fill="url(#contactLogoGrad)">RYUKEN</text>
+                </svg>
             </div>
-
-            <div class="input_section fade_in">
-                <form onsubmit="handleSubmit(event)">
-                    <div class="input_item">
-                        <label>Company Name</label>
-                        <input type="text" placeholder="Your company" required>
-                    </div>
-                    <div class="input_item">
-                        <label>Contact Person</label>
-                        <input type="text" placeholder="Your name" required>
-                    </div>
-                    <div class="input_item">
-                        <label>Email</label>
-                        <input type="email" placeholder="zchase2005@163.com" required>
-                    </div>
-                    <div class="input_item">
-                        <label>Phone</label>
-                        <input type="tel" placeholder="+86 21 xxxx xxxx">
-                    </div>
-                    <div class="input_item">
-                        <label>Address</label>
-                        <input type="text" placeholder="Your address">
-                    </div>
-                    <div class="input_item full">
-                        <label>Message</label>
-                        <textarea placeholder="Describe your requirements, part numbers, quantities, etc."></textarea>
-                    </div>
-                    <button type="submit" class="submit_bt">Send Inquiry</button>
-                </form>
-            </div>
+            <div><a href="mailto:zchase2005@163.com">zchase2005@163.com</a></div>
+            <div><span>+86 21 xxxx xxxx</span></div>
+            <div><span>Shanghai, China</span></div>
+            <div><a href="products.html">Products</a></div>
+            <div><a href="services.html">Services</a></div>
+            <div><a href="index.html">About Us</a></div>
+            <div><span>No. 3, Building 46, Lane 339, Zhuying Road, Qingpu, Shanghai</span></div>
+            <div><a href="contact.html">Contact Us →</a></div>
+            <div><span>2024 RYUKEN</span></div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="deco_img left">
-            <svg viewBox="0 0 24 24"><polygon points="12,2 15,8 22,9 17,14 18,21 12,18 6,21 7,14 2,9 9,8"/></svg>
-        </div>
-        <div class="deco_img right">
-            <svg viewBox="0 0 24 24"><polygon points="12,2 15,8 22,9 17,14 18,21 12,18 6,21 7,14 2,9 9,8"/></svg>
-        </div>
-
-        <div class="main_copy">
-            <canvas id="say_canvas" width="1000" height="300"></canvas>
-        </div>
-
-        <div class="bottom_section">
-            <div class="logo_section">
-                <h2>RYUKEN</h2>
-                <p style="font-size: 12px; color: #555; margin-top: 5px;">SHANGHAI RYUKEN TRADING CO., LTD.</p>
-            </div>
-            <div class="footer_info">
-                <a href="mailto:zchase2005@163.com">zchase2005@163.com</a>
-                <span>No. 3, Building 46, Lane 339, Zhuying Road, Qingpu, Shanghai</span>
-            </div>
-            <p class="info_copy">
-                Professional electronic components distributor specializing in semiconductors and connectors.<br/>
-                "Customer First, Technology Driven" - Your trusted long-term partner.
-            </p>
-        </div>
+    <footer class="footer">
+        SHANGHAI RYUKEN TRADING CO., LTD. — Electronic Components Distributor
     </footer>
 
     <script>
-        // Loading Animation
-        let loadProgress = 0;
-        const loadingSection = document.getElementById('loadingSection');
-        const loadedBar = document.querySelector('.loaded_bar');
-        const loadingPercent = document.querySelector('.loading_percent');
-
-        function updateLoading() {
-            loadProgress += Math.random() * 15;
-            if (loadProgress > 100) loadProgress = 100;
+        function toggleProduct(element) {
+            const allItems = document.querySelectorAll('.products-list-item');
+            const isActive = element.classList.contains('products-list-item--active');
             
-            loadingPercent.textContent = Math.floor(loadProgress);
-            loadedBar.style.width = loadProgress + '%';
-
-            if (loadProgress < 100) {
-                setTimeout(updateLoading, 100 + Math.random() * 100);
-            } else {
-                setTimeout(() => {
-                    loadingSection.style.opacity = '0';
-                    loadingSection.style.pointerEvents = 'none';
-                    loadingSection.style.transition = 'opacity 0.5s';
-                    
-                    // Show scroll indicator
-                    document.getElementById('scrollIndicator').classList.add('visible');
-                    
-                    // Trigger intro animation
-                    document.getElementById('introCopy').classList.add('visible');
-                    document.getElementById('ledSection').querySelectorAll('.led_item').forEach(item => {
-                        item.classList.add('visible');
-                    });
-                }, 300);
-            }
-        }
-
-        // Start loading animation after a short delay
-        setTimeout(updateLoading, 500);
-
-        // Canvas Text Animation
-        const canvas = document.getElementById('say_canvas');
-        const ctx = canvas.getContext('2d');
-        
-        function drawCanvasText() {
-            const text = 'RYUKEN TRADING CO.,LTD.';
-            const fontSize = 60;
-            const spacing = 8;
-            
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.font = `bold ${fontSize}px 'Space Grotesk', sans-serif`;
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            
-            // Calculate total width
-            const totalWidth = ctx.measureText(text).width;
-            let x = (canvas.width - totalWidth) / 2;
-            const y = canvas.height / 2;
-
-            for (let i = 0; i < text.length; i++) {
-                const char = text[i];
-                const charWidth = ctx.measureText(char).width;
-                
-                // Create wave effect based on time
-                const wave = Math.sin(Date.now() / 500 + i * 0.3) * 10;
-                
-                ctx.fillStyle = char === ' ' ? '#333' : 
-                    `hsl(${150 + Math.sin(Date.now() / 1000 + i * 0.2) * 20}, 100%, ${50 + Math.sin(Date.now() / 800 + i * 0.3) * 20}%)`;
-                ctx.fillText(char, x + charWidth / 2, y + wave);
-                
-                x += charWidth + spacing;
-            }
-
-            requestAnimationFrame(drawCanvasText);
-        }
-
-        // Start canvas animation after loading
-        setTimeout(drawCanvasText, 2000);
-
-        // Scroll Animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+            // Close all items
+            allItems.forEach(item => {
+                item.classList.remove('products-list-item--active');
+                item.classList.remove('products-list-item--inactive');
             });
-        }, observerOptions);
 
-        document.querySelectorAll('.row_section, .fade_in').forEach(el => {
-            observer.observe(el);
-        });
+            // Open clicked item if it wasn't active
+            if (!isActive) {
+                element.classList.add('products-list-item--active');
+                allItems.forEach(item => {
+                    if (item !== element) {
+                        item.classList.add('products-list-item--inactive');
+                    }
+                });
+            }
+        }
 
-        // Navigation
-        document.querySelectorAll('.menu_section a').forEach(link => {
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-link, .nav-homelink').forEach(link => {
             link.addEventListener('click', (e) => {
                 e.preventDefault();
                 const target = document.querySelector(link.getAttribute('href'));
                 if (target) {
                     target.scrollIntoView({ behavior: 'smooth' });
-                    document.querySelectorAll('.menu_section a').forEach(l => l.classList.remove('active'));
-                    link.classList.add('active');
                 }
             });
         });
 
-        // Form Handler
-        function handleSubmit(e) {
-            e.preventDefault();
-            const btn = e.target.querySelector('.submit_bt');
-            btn.textContent = 'Sending...';
-            btn.style.opacity = '0.7';
-            
-            setTimeout(() => {
-                btn.textContent = 'Sent!';
-                btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
-                setTimeout(() => {
-                    btn.textContent = 'Send Inquiry';
-                    btn.style.background = '';
-                    btn.style.opacity = '';
-                    e.target.reset();
-                }, 2000);
-            }, 1500);
-        }
-
-        // Product Card Hover Effect
-        document.querySelectorAll('.product_card').forEach(card => {
-            card.addEventListener('mouseenter', () => {
-                card.querySelector('.product_chip').style.transform = 'scale(1.1) rotate(5deg)';
-            });
-            card.addEventListener('mouseleave', () => {
-                card.querySelector('.product_chip').style.transform = 'scale(1) rotate(0deg)';
-            });
-        });
-
-        // Parallax effect on dice
-        document.addEventListener('mousemove', (e) => {
-            const dice = document.querySelector('.dice_items');
-            if (dice) {
-                const rect = dice.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
-                const deltaX = (e.clientX - centerX) / 50;
-                const deltaY = (e.clientY - centerY) / 50;
-                
-                dice.style.transform = `translateZ(-15vw) rotateY(${deltaX}deg) rotateX(${-deltaY}deg)`;
-            }
-        });
-
-        // Category item click
-        document.querySelectorAll('.bs_item').forEach(item => {
-            item.addEventListener('click', () => {
-                document.querySelector('.bs_item.active')?.classList.remove('active');
-                item.classList.add('active');
+        // Keyboard navigation for accessibility
+        document.querySelectorAll('.products-list-item').forEach((item, index) => {
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleProduct(item);
+                }
             });
         });
     </script>
